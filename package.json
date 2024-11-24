@@ -2,14 +2,13 @@
   "name": "metaverse",
   "private": true,
   "scripts": {
-    "build": "turbo build",
-    "dev": "turbo dev",
+    "build": "node init && turbo build",
+    "dev": "node init && turbo dev",
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "start:backend": "cd apps/backend && npm run start",
+    "start:backend": "node init && cd apps/backend && npm run start",
     "prisma:generate": "cd packages/db && npx prisma generate",
-    "start:frontend": "cd apps/frontend && npm run build"
-
+    "start:frontend": "node init && cd apps/frontend && npm run build"
   },
   "devDependencies": {
     "prettier": "^3.2.5",
@@ -23,7 +22,6 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-    
   ],
   "dependencies": {
     "@repo/db": "^1.0.0",
